@@ -72,4 +72,26 @@ class GameResultServiceTests {
         assertEquals(2, res[1].id)
     }
 
+    @Test
+    fun test_deleteGameResult_existingId_returnsTrue() {
+        val gameResult = GameResult(0, "player1", 10, 10.0)
+        service.addGameResult(gameResult)
+
+        val deleted = service.deleteGameResult(1)
+
+        assertEquals(true, deleted)
+        assertEquals(0, service.getGameResults().size)
+    }
+
+    @Test
+    fun test_deleteGameResult_nonexistentId_returnsFalse() {
+        val gameResult = GameResult(0, "player1", 10, 10.00)
+        service.addGameResult(gameResult)
+
+        val deleted = service.deleteGameResult(5000)
+
+        assertEquals(false, deleted)
+        assertEquals(1, service.getGameResults().size)
+    }
+
 }
