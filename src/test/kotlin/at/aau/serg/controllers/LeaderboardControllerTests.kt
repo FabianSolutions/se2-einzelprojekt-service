@@ -28,13 +28,13 @@ class LeaderboardControllerTests {
 
         whenever(mockedService.getGameResults()).thenReturn(listOf(second, first, third))
 
-        val res: List<GameResult> = controller.getLeaderboard()
-
+        val res = controller.getLeaderboard(null)
+        val body = res.body!!
         verify(mockedService).getGameResults()
-        assertEquals(3, res.size)
-        assertEquals(first, res[0])
-        assertEquals(second, res[1])
-        assertEquals(third, res[2])
+        assertEquals(3, body.size)
+        assertEquals(first, body[0])
+        assertEquals(second, body[1])
+        assertEquals(third, body[2])
     }
 
     @Test
@@ -45,13 +45,14 @@ class LeaderboardControllerTests {
 
         whenever(mockedService.getGameResults()).thenReturn(listOf(second, first, third))
 
-        val res: List<GameResult> = controller.getLeaderboard()
+        val res = controller.getLeaderboard(null)
+        val body = res.body!!
 
         verify(mockedService).getGameResults()
-        assertEquals(3, res.size)
-        assertEquals(first, res[0])
-        assertEquals(second, res[1])
-        assertEquals(third, res[2])
+        assertEquals(3, body.size)
+        assertEquals(first, body[0])
+        assertEquals(second, body[1])
+        assertEquals(third, body[2])
     }
 
 }
